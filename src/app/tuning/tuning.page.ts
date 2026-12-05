@@ -2,8 +2,8 @@ import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 
 import { PopoverController } from '@ionic/angular';
 
-import { Observable, Subject, Subscription } from 'rxjs';
-import { debounceTime, filter, groupBy, map, mergeMap, switchMap } from 'rxjs/operators';
+import { Observable, Subscription, of } from 'rxjs';
+import { map, switchMap } from 'rxjs/operators';
 
 import { AppSettings, Driver, Options, VehicleTuning, vehicleTuning } from '../app-settings';
 import { AppService, ControlUnitService, LoggingService } from '../services';
@@ -37,6 +37,7 @@ export class TuningPage implements OnDestroy, OnInit {
   models: VehicleTuning[] = createModels();
   private currentOptions: Options;
   private saveQueue: Promise<void> = Promise.resolve();
+  saveFailed = false;
   ready = false;
 
   locked = false;
@@ -57,16 +58,13 @@ export class TuningPage implements OnDestroy, OnInit {
     'fuel':  [1, 1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10]
   }
 
-  private subject = new Subject<{type: string, id: number}>();
-
   private subscription: Subscription;
 
   constructor(private logger: LoggingService, private cu: ControlUnitService, private popover: PopoverController,
     private ref: ChangeDetectorRef, app: AppService, private settings: AppSettings
   ) {
     this.connected = cu.pipe(
-      filter(cu => !!cu),
-      switchMap(cu => cu.getState()),
+      switchMap(cu => cu ? cu.getState() : of('disconnected')),
       map(state => state == 'connected')
     );
     this.drivers = settings.getDrivers();
@@ -83,34 +81,16 @@ export class TuningPage implements OnDestroy, OnInit {
         this.ready = true;
       }
     }));
-    this.subscription.add(this.subject.pipe(
-      groupBy(event => event.id),
-      mergeMap(group => group.pipe(debounceTime(400)))
-    ).subscribe((event) => {
-      for (let model of (event.id !== undefined ? [this.models[event.id]] : this.models)) {
-        switch (event.type) {
-        case 'speed':
-          this.cu.value?.setSpeed(model.id, model.speed);
-          break;
-        case 'brake':
-          this.cu.value?.setBrake(model.id, model.brake);
-          break;
-        case 'fuel':
-          if (model.id < 4) {
-            this.cu.value?.setFuel(model.id, model.fuel);
-          }
-          break;
-        }
-      }
-    }));
+
   }
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
-    this.subject.complete();
+
   }
 
   applyAll() {
+    if (!this.ready) return;
     for (let model of this.models) {
       if (model.speed !== null) {
         this.cu.value?.setSpeed(model.id, model.speed);
@@ -138,19 +118,28 @@ export class TuningPage implements OnDestroy, OnInit {
 
   update(type: string, event: any, id?: number) {
     const value = event.detail.value;
-    if (!this.ready || !Number.isInteger(value) || value < 0 || value > 15) return;
+    if (!this.ready || !['speed', 'brake', 'fuel'].includes(type) || !Number.isInteger(value) || value < 0 || value > 15) return;
+    if (id !== undefined && (!Number.isInteger(id) || id < 0 || id >= this.models.length)) return;
     for (let model of (id !== undefined ? [this.models[id]] : this.models)) {
       if (type != 'fuel' || model.id < 4) {
         this.logger.debug('Set', type, 'to', value, 'for', model.id);
         model[type] = value;
+        // ionChange is emitted on release; send immediately so navigation cannot discard the command.
+        if (type === 'speed') this.cu.value?.setSpeed(model.id, value);
+        if (type === 'brake') this.cu.value?.setBrake(model.id, value);
+        if (type === 'fuel') this.cu.value?.setFuel(model.id, value);
       }
     }
     const snapshot = this.models.map(model => ({...model}));
-    this.saveQueue = this.saveQueue.catch(error => this.logger.error('Vehicle profile save failed:', error)).then(async () => {
+    this.saveQueue = this.saveQueue.then(async () => {
       const current = this.currentOptions;
       if (current) await this.settings.setOptions(Object.assign({}, current, {vehicleTuning: snapshot}));
+      this.saveFailed = false;
+    }).catch(error => {
+      this.saveFailed = true;
+      this.logger.error('Vehicle profile save failed:', error);
     });
-    this.subject.next({id: id, type: type});
+
     this.ref.detectChanges();
   }
 
