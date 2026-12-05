@@ -195,23 +195,24 @@ export class Session {
   toggleYellowFlag(settings?: Options) {
     if (this.yellowFlag.value) {
       this.clearYellowFlag();
-      return;
+      return true;
     }
-    this.realMask = this.mask;
     if (settings?.fcyEnabled) {
       const levels = [0, 1, 2, 3, 5, 6, 7, 9, 11, 13, 15];
       const normal = vehicleTuning(settings).map(model => model.speed);
       if (!normal.every(n => Number.isInteger(n) && n >= 0 && n <= 15) || !(Number.isInteger(settings.fcySpeed) && settings.fcySpeed >= 0 && settings.fcySpeed <= 10)) {
-        return;
+        return false;
       }
       this.normalSpeeds = normal.slice();
       this.normalSpeeds.forEach((speed, id) => this.cu.setSpeed(id, Math.min(speed, levels[settings.fcySpeed])));
     }
+    this.realMask = this.mask;
     if (!settings?.fcyEnabled || !settings.fcyCountLaps) {
       this.mask = 0xff;
     }
     this.cu.setMask(this.mask);
     this.yellowFlag.next(true);
+    return true;
   }
 
   clearYellowFlag() {
