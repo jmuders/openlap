@@ -73,7 +73,30 @@ export class Connection {
   demoControlUnit = isDevMode();
 }
 
+export interface VehicleTuning {
+  id: number;
+  speed: number | null;
+  brake: number | null;
+  fuel: number | null;
+}
+
+export function vehicleTuning(options: Options): VehicleTuning[] {
+  const levels = [0, 1, 2, 3, 5, 6, 7, 9, 11, 13, 15];
+  const valid = (value: number) => Number.isInteger(value) && value >= 0 && value <= 15;
+  return Array.from({length: 6}, (_, id) => {
+    const saved = options.vehicleTuning?.[id];
+    const legacy = options.fcyNormalSpeeds?.[id];
+    return {
+      id,
+      speed: valid(saved?.speed) ? saved.speed : Number.isInteger(legacy) && legacy >= 1 && legacy <= 10 ? levels[legacy] : null,
+      brake: valid(saved?.brake) ? saved.brake : null,
+      fuel: id < 4 && valid(saved?.fuel) ? saved.fuel : null
+    };
+  });
+}
+
 export class Options {
+  vehicleTuning: VehicleTuning[] = [];
   fcyEnabled = false;
   fcySpeed = 3;
   fcyCountLaps = true;
