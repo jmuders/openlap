@@ -1,7 +1,7 @@
 import { EMPTY, BehaviorSubject, Observable, interval, merge } from 'rxjs';
 import { combineLatestWith, distinctUntilChanged, filter, groupBy, map, mergeMap, scan, share, shareReplay, startWith, tap, withLatestFrom } from 'rxjs/operators';
 
-import { Options, RaceOptions } from '../app-settings';
+import { Options, RaceOptions, vehicleTuning } from '../app-settings';
 import { ControlUnit } from '../carrera';
 
 const TIMER_INTERVAL = 500;
@@ -200,12 +200,11 @@ export class Session {
     this.realMask = this.mask;
     if (settings?.fcyEnabled) {
       const levels = [0, 1, 2, 3, 5, 6, 7, 9, 11, 13, 15];
-      const valid = (n: number) => Number.isInteger(n) && n >= 1 && n <= 10;
-      const normal = settings.fcyNormalSpeeds;
-      if (!Array.isArray(normal) || normal.length !== 6 || !normal.every(valid) || !(Number.isInteger(settings.fcySpeed) && settings.fcySpeed >= 0 && settings.fcySpeed <= 10)) {
+      const normal = vehicleTuning(settings).map(model => model.speed);
+      if (!normal.every(n => Number.isInteger(n) && n >= 0 && n <= 15) || !(Number.isInteger(settings.fcySpeed) && settings.fcySpeed >= 0 && settings.fcySpeed <= 10)) {
         return;
       }
-      this.normalSpeeds = normal.map(n => levels[n]);
+      this.normalSpeeds = normal.slice();
       this.normalSpeeds.forEach((speed, id) => this.cu.setSpeed(id, Math.min(speed, levels[settings.fcySpeed])));
     }
     if (!settings?.fcyEnabled || !settings.fcyCountLaps) {
