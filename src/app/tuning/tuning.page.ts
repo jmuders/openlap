@@ -5,7 +5,7 @@ import { PopoverController } from '@ionic/angular';
 import { Observable, Subject, Subscription } from 'rxjs';
 import { debounceTime, filter, groupBy, map, mergeMap, switchMap } from 'rxjs/operators';
 
-import { AppSettings, Driver, Options } from '../app-settings';
+import { AppSettings, Driver, Options, VehicleTuning, vehicleTuning } from '../app-settings';
 import { AppService, ControlUnitService, LoggingService } from '../services';
 
 import { TuningMenu } from './tuning.menu';
@@ -34,7 +34,10 @@ export class TuningPage implements OnDestroy, OnInit {
 
   orientation: Observable<string>;
 
-  models = createModels();
+  models: VehicleTuning[] = createModels();
+  private currentOptions: Options;
+  private saveQueue: Promise<void> = Promise.resolve();
+  ready = false;
 
   locked = false;
 
@@ -59,7 +62,7 @@ export class TuningPage implements OnDestroy, OnInit {
   private subscription: Subscription;
 
   constructor(private logger: LoggingService, private cu: ControlUnitService, private popover: PopoverController,
-    private ref: ChangeDetectorRef, app: AppService, settings: AppSettings
+    private ref: ChangeDetectorRef, app: AppService, private settings: AppSettings
   ) {
     this.connected = cu.pipe(
       filter(cu => !!cu),
@@ -72,7 +75,15 @@ export class TuningPage implements OnDestroy, OnInit {
   }
 
   ngOnInit() {
-    this.subscription = this.subject.pipe(
+    this.subscription = new Subscription();
+    this.subscription.add(this.settings.getOptions().subscribe(options => {
+      this.currentOptions = options;
+      if (!this.ready) {
+        this.models = vehicleTuning(options);
+        this.ready = true;
+      }
+    }));
+    this.subscription.add(this.subject.pipe(
       groupBy(event => event.id),
       mergeMap(group => group.pipe(debounceTime(400)))
     ).subscribe((event) => {
@@ -91,7 +102,7 @@ export class TuningPage implements OnDestroy, OnInit {
           break;
         }
       }
-    });
+    }));
   }
 
   ngOnDestroy() {
@@ -127,12 +138,18 @@ export class TuningPage implements OnDestroy, OnInit {
 
   update(type: string, event: any, id?: number) {
     const value = event.detail.value;
+    if (!this.ready || !Number.isInteger(value) || value < 0 || value > 15) return;
     for (let model of (id !== undefined ? [this.models[id]] : this.models)) {
       if (type != 'fuel' || model.id < 4) {
         this.logger.debug('Set', type, 'to', value, 'for', model.id);
         model[type] = value;
       }
     }
+    const snapshot = this.models.map(model => ({...model}));
+    this.saveQueue = this.saveQueue.catch(error => this.logger.error('Vehicle profile save failed:', error)).then(async () => {
+      const current = this.currentOptions;
+      if (current) await this.settings.setOptions(Object.assign({}, current, {vehicleTuning: snapshot}));
+    });
     this.subject.next({id: id, type: type});
     this.ref.detectChanges();
   }
