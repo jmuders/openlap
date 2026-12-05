@@ -145,5 +145,10 @@
   "Spacebar for yellow flag": "Spacebar for yellow flag",
   "Normal speed for car": "Normal speed for car",
   "Configure normal speeds to match every car before enabling FCY.": "Configure normal speeds to match every car before enabling FCY.",
-  "0 - Stop cars": "0 – Stop cars"
+  "0 - Stop cars": "0 – Stop cars",
+  "Vehicle tuning is saved locally. Apply saved settings to the cars before racing.": "Vehicle tuning is saved locally. Apply saved settings to the cars before racing.",
+  "Apply saved tuning": "Apply saved tuning",
+  "FCY restores the saved speeds from Tuning. Apply them before racing.": "FCY restores the saved speeds from Tuning. Apply them before racing.",
+  "Vehicle tuning could not be saved.": "Vehicle tuning could not be saved.",
+  "Configure and apply all six speed settings in Tuning before using Full Course Yellow.": "Configure and apply all six speed settings in Tuning before using Full Course Yellow."
 }
