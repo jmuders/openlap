@@ -429,7 +429,9 @@ export class RmsPage implements OnDestroy, OnInit {
 
   toggleYellowFlag() {
     if (this.session) {
-      this.session.toggleYellowFlag(this.options);
+      if (this.session.toggleYellowFlag(this.options) === false) {
+        this.alert.show({message: 'Configure and apply all six speed settings in Tuning before using Full Course Yellow.', buttons: [{text: 'OK'}]});
+      }
     }
   }
 
