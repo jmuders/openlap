@@ -101,7 +101,7 @@ export class Options {
   fcySpeed = 3;
   fcyCountLaps = true;
   fcyKeyboard = true;
-  fcyNormalSpeeds = [10, 10, 10, 10, 10, 10];
+  fcyNormalSpeeds?: number[]; // Legacy FCY settings; only migrate values actually saved.
   cumode = true;
   debug = isDevMode();
   fixedorder = false;
