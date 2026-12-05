@@ -19,6 +19,7 @@
 <ion-content>
   <ion-item lines="none"><ion-label class="ion-text-wrap"><small translate>Vehicle tuning is saved locally. Apply saved settings to the cars before racing.</small></ion-label></ion-item>
   <ion-button expand="block" [disabled]="!ready || !(connected | async)" (click)="applyAll()" translate>Apply saved tuning</ion-button>
+  <ion-item *ngIf="saveFailed" color="danger"><ion-label class="ion-text-wrap" translate>Vehicle tuning could not be saved.</ion-label></ion-item>
   <ion-segment [(ngModel)]="type">
     <ion-segment-button value="speed">
       <ion-label>{{'Speed' | translate}}</ion-label>
@@ -70,7 +71,7 @@
             </ion-range>
             <ion-range *ngSwitchCase="'fuel'" min="0" max="15" snaps="true"
               aria-label=""
-              [disabled]="!ready || !(connected | async)"
+              [disabled]="!ready || !(connected | async) || model.id >= 4"
               [ngClass]="{'pristine': model.fuel == null}"
               [value]="model.fuel"
               (ionChange)="update('fuel', $event, locked ? undefined : model.id)"
