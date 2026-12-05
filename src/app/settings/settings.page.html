@@ -37,6 +37,23 @@
     <ion-item routerLink="/settings/notifications">
       <ion-label>{{'Notifications' | translate}}</ion-label>
     </ion-item>
+    <ion-list-header><ion-label translate>Full Course Yellow</ion-label></ion-list-header>
+    <ion-item><ion-toggle [(ngModel)]="options.fcyEnabled" (ionChange)="saveOptions()" translate>Full Course Yellow</ion-toggle></ion-item>
+    <ng-container *ngIf="options.fcyEnabled">
+      <ion-item><ion-label translate>Configure normal speeds to match every car before enabling FCY.</ion-label></ion-item>
+      <ion-item>
+        <ion-select label="{{'Yellow flag speed' | translate}}" [(ngModel)]="options.fcySpeed" (ionChange)="saveOptions()">
+          <ion-select-option *ngFor="let n of [1,2,3,4,5,6,7,8,9,10]" [value]="n">{{n}}</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item *ngFor="let id of [0,1,2,3,4,5]">
+        <ion-select label="{{'Normal speed for car' | translate}} {{id+1}}" [(ngModel)]="options.fcyNormalSpeeds[id]" (ionChange)="saveOptions()">
+          <ion-select-option *ngFor="let n of [1,2,3,4,5,6,7,8,9,10]" [value]="n">{{n}}</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item><ion-toggle [(ngModel)]="options.fcyCountLaps" (ionChange)="saveOptions()" translate>Count laps under yellow</ion-toggle></ion-item>
+      <ion-item><ion-toggle [(ngModel)]="options.fcyKeyboard" (ionChange)="saveOptions()" translate>Spacebar for yellow flag</ion-toggle></ion-item>
+    </ng-container>
     <ion-item button (click)="reset()">
       <ion-label>{{'Reset settings' | translate}}</ion-label>
     </ion-item>

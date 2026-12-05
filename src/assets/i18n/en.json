@@ -1,37 +1,20 @@
 {
-  "Welcome to Open Lap!":
-    "Welcome to Open Lap!",
-  "Please select a Control Unit device from the menu.":
-    "Please select a Carrera® Control Unit device from the menu.",
-  "If no devices are listed, please make sure that Bluetooth is enabled.":
-    "If no devices are listed, please make sure that Bluetooth is enabled.",
-  "To connect a Control Unit via USB, please change the":
-    "To connect a Control Unit via USB, please change the",
-  "A new version of Open Lap is available. Do you want to update now?":
-    "A new version of Open Lap is available. Do you want to update now?",
-  "Reset all user settings to default values?":
-    "Reset all user settings to default values?",
-  "Setting the fuel tank capacity for drivers 5 and 6 can only be performed directly on the Control Unit.":
-    "Setting the fuel tank capacity for drivers 5 and 6 can only be performed directly on the Control Unit.",
-  "Select a firmware (.HMF) file to update the connected Control Unit.":
-    "Select a firmware (.HMF) file to update the connected Control Unit.",
-  "Note that these files are the intellectual property of Carrera Toys GmbH, are protected by copyright law, and must not be distributed in any way without explicit consent.":
-    "Note that these files are the intellectual property of Carrera Toys GmbH, are protected by copyright law, and must not be distributed in any way without explicit consent.",
-  "Use at your own risk: An invalid or interrupted firmware update can seriously damage your Control Unit!":
-    "Use at your own risk: An invalid or interrupted firmware update can seriously damage your Control Unit!",
-  "The file seems to be invalid or corrupt.":
-    "The file seems to be invalid or corrupt.",
-  "Do not disconnect or power off the Control Unit during the update!":
-    "Do not disconnect or power off the Control Unit during the update!",
-  "Waiting for firmware update to start...":
-    "Waiting for firmware update to start...",
-  "Firmware update in progress. Please do not disconnect or power off the Control Unit!":
-    "Firmware update in progress. Please do not disconnect or power off the Control Unit!",
-  "Waiting for firmware update to complete...":
-    "Waiting for firmware update to complete...",
-  "Firmware successfully updated to version {{version}}.":
-    "Firmware successfully updated to version {{version}}.",
-
+  "Welcome to Open Lap!": "Welcome to Open Lap!",
+  "Please select a Control Unit device from the menu.": "Please select a Carrera® Control Unit device from the menu.",
+  "If no devices are listed, please make sure that Bluetooth is enabled.": "If no devices are listed, please make sure that Bluetooth is enabled.",
+  "To connect a Control Unit via USB, please change the": "To connect a Control Unit via USB, please change the",
+  "A new version of Open Lap is available. Do you want to update now?": "A new version of Open Lap is available. Do you want to update now?",
+  "Reset all user settings to default values?": "Reset all user settings to default values?",
+  "Setting the fuel tank capacity for drivers 5 and 6 can only be performed directly on the Control Unit.": "Setting the fuel tank capacity for drivers 5 and 6 can only be performed directly on the Control Unit.",
+  "Select a firmware (.HMF) file to update the connected Control Unit.": "Select a firmware (.HMF) file to update the connected Control Unit.",
+  "Note that these files are the intellectual property of Carrera Toys GmbH, are protected by copyright law, and must not be distributed in any way without explicit consent.": "Note that these files are the intellectual property of Carrera Toys GmbH, are protected by copyright law, and must not be distributed in any way without explicit consent.",
+  "Use at your own risk: An invalid or interrupted firmware update can seriously damage your Control Unit!": "Use at your own risk: An invalid or interrupted firmware update can seriously damage your Control Unit!",
+  "The file seems to be invalid or corrupt.": "The file seems to be invalid or corrupt.",
+  "Do not disconnect or power off the Control Unit during the update!": "Do not disconnect or power off the Control Unit during the update!",
+  "Waiting for firmware update to start...": "Waiting for firmware update to start...",
+  "Firmware update in progress. Please do not disconnect or power off the Control Unit!": "Firmware update in progress. Please do not disconnect or power off the Control Unit!",
+  "Waiting for firmware update to complete...": "Waiting for firmware update to complete...",
+  "Firmware successfully updated to version {{version}}.": "Firmware successfully updated to version {{version}}.",
   "About": "About",
   "About Open Lap": "About Open Lap",
   "Apply all": "Apply all",
@@ -131,7 +114,6 @@
   "USB-Serial": "USB-Serial",
   "Voice": "Voice",
   "Yellow flag": "Yellow flag",
-
   "notifications": {
     "locale": "en-US",
     "example": "This is an example for speech synthesis in English",
@@ -156,5 +138,11 @@
     "pitexit": "Back on track!",
     "timeout": "Time's up!",
     "yellowflag": "Attention: Yellow flag!"
-  }
+  },
+  "Full Course Yellow": "Full Course Yellow",
+  "Yellow flag speed": "Yellow flag speed",
+  "Count laps under yellow": "Count laps under yellow",
+  "Spacebar for yellow flag": "Spacebar for yellow flag",
+  "Normal speed for car": "Normal speed for car",
+  "Configure normal speeds to match every car before enabling FCY.": "Configure normal speeds to match every car before enabling FCY."
 }

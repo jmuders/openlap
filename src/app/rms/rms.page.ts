@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { PopoverController, MenuController, AlertController, ModalController } from '@ionic/angular';
@@ -124,6 +124,7 @@ export class RmsPage implements OnDestroy, OnInit {
   }
 
   startSession(cu: ControlUnit, options: RaceOptions) {
+    this.session?.clearYellowFlag();
     const session = new Session(cu, options);
 
     this.lapcount = session.currentLap.pipe(
@@ -357,6 +358,7 @@ export class RmsPage implements OnDestroy, OnInit {
   }
 
   ngOnDestroy() {
+    this.session?.clearYellowFlag();
     if (this.sessionSubscription) {
       this.sessionSubscription.unsubscribe();
     }
@@ -391,6 +393,7 @@ export class RmsPage implements OnDestroy, OnInit {
   }
 
   ionViewWillLeave(){
+    this.session?.clearYellowFlag();
     this.backButtonSubscription.unsubscribe();
   }
 
@@ -402,6 +405,7 @@ export class RmsPage implements OnDestroy, OnInit {
 
   cancelSession() {
     if (this.session) {
+      this.session.clearYellowFlag();
       this.session.stop();
     }
   }
@@ -425,8 +429,20 @@ export class RmsPage implements OnDestroy, OnInit {
 
   toggleYellowFlag() {
     if (this.session) {
-      this.session.toggleYellowFlag();
+      this.session.toggleYellowFlag(this.options);
     }
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onYellowShortcut(event: KeyboardEvent) {
+    if (!this.options?.fcyEnabled || !this.options.fcyKeyboard || !this.session ||
+        event.code !== 'Space' || event.repeat || event.defaultPrevented ||
+        event.composedPath().some(node => node instanceof HTMLElement &&
+          (node.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|ION-INPUT|ION-SELECT|ION-BUTTON|ION-TOGGLE|ION-RANGE|ION-MODAL|ION-ALERT|ION-POPOVER)$/.test(node.tagName)))) {
+      return;
+    }
+    event.preventDefault();
+    this.toggleYellowFlag();
   }
 
   showMenu(event: Event) {

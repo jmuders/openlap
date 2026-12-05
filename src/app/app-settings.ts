@@ -74,6 +74,11 @@ export class Connection {
 }
 
 export class Options {
+  fcyEnabled = false;
+  fcySpeed = 3;
+  fcyCountLaps = true;
+  fcyKeyboard = true;
+  fcyNormalSpeeds = [10, 10, 10, 10, 10, 10];
   cumode = true;
   debug = isDevMode();
   fixedorder = false;
