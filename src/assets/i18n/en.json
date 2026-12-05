@@ -144,5 +144,6 @@
   "Count laps under yellow": "Count laps under yellow",
   "Spacebar for yellow flag": "Spacebar for yellow flag",
   "Normal speed for car": "Normal speed for car",
-  "Configure normal speeds to match every car before enabling FCY.": "Configure normal speeds to match every car before enabling FCY."
+  "Configure normal speeds to match every car before enabling FCY.": "Configure normal speeds to match every car before enabling FCY.",
+  "0 - Stop cars": "0 – Stop cars"
 }

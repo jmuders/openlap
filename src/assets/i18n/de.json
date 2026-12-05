@@ -144,5 +144,6 @@
   "Count laps under yellow": "Runden bei Gelb zählen",
   "Spacebar for yellow flag": "Leertaste für gelbe Flagge",
   "Normal speed for car": "Normale Geschwindigkeit für Auto",
-  "Configure normal speeds to match every car before enabling FCY.": "Vor Aktivierung die normalen Geschwindigkeiten aller Autos korrekt einstellen."
+  "Configure normal speeds to match every car before enabling FCY.": "Vor Aktivierung die normalen Geschwindigkeiten aller Autos korrekt einstellen.",
+  "0 - Stop cars": "0 – Fahrzeuge stoppen"
 }

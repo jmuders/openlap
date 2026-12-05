@@ -202,7 +202,7 @@ export class Session {
       const levels = [0, 1, 2, 3, 5, 6, 7, 9, 11, 13, 15];
       const valid = (n: number) => Number.isInteger(n) && n >= 1 && n <= 10;
       const normal = settings.fcyNormalSpeeds;
-      if (!Array.isArray(normal) || normal.length !== 6 || !normal.every(valid) || !valid(settings.fcySpeed)) {
+      if (!Array.isArray(normal) || normal.length !== 6 || !normal.every(valid) || !(Number.isInteger(settings.fcySpeed) && settings.fcySpeed >= 0 && settings.fcySpeed <= 10)) {
         return;
       }
       this.normalSpeeds = normal.map(n => levels[n]);
