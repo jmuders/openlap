@@ -145,5 +145,8 @@
   "Spacebar for yellow flag": "Leertaste für gelbe Flagge",
   "Normal speed for car": "Normale Geschwindigkeit für Auto",
   "Configure normal speeds to match every car before enabling FCY.": "Vor Aktivierung die normalen Geschwindigkeiten aller Autos korrekt einstellen.",
-  "0 - Stop cars": "0 – Fahrzeuge stoppen"
+  "0 - Stop cars": "0 – Fahrzeuge stoppen",
+  "Vehicle tuning is saved locally. Apply saved settings to the cars before racing.": "Fahrzeugeinstellungen werden lokal gespeichert. Vor dem Rennen auf die Fahrzeuge übertragen.",
+  "Apply saved tuning": "Gespeicherte Einstellungen übertragen",
+  "FCY restores the saved speeds from Tuning. Apply them before racing.": "FCY stellt die im Tuning gespeicherten Geschwindigkeiten wieder her. Vor dem Rennen übertragen."
 }
