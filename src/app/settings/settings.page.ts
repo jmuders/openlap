@@ -27,6 +27,10 @@ export class SettingsPage implements OnDestroy, OnInit {
     this.subscription.unsubscribe();
   }
 
+  saveOptions() {
+    return this.settings.setOptions(this.options);
+  }
+
   reset() {
     this.alert.show({
       message: 'Reset all user settings to default values?',

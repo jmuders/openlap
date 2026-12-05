@@ -1,7 +1,7 @@
 import { EMPTY, BehaviorSubject, Observable, interval, merge } from 'rxjs';
 import { combineLatestWith, distinctUntilChanged, filter, groupBy, map, mergeMap, scan, share, shareReplay, startWith, tap, withLatestFrom } from 'rxjs/operators';
 
-import { RaceOptions } from '../app-settings';
+import { Options, RaceOptions } from '../app-settings';
 import { ControlUnit } from '../carrera';
 
 const TIMER_INTERVAL = 500;
@@ -69,6 +69,7 @@ export class Session {
   private active = 0;
 
   private realMask: number = null;
+  private normalSpeeds: number[] = null;
 
   // TODO: move settings handling/combine to race-control!
   constructor(public cu: ControlUnit, public options: RaceOptions) {
@@ -191,17 +192,39 @@ export class Session {
     this.finish();
   }
 
-  toggleYellowFlag() {
-    const value = this.yellowFlag.value;
+  toggleYellowFlag(settings?: Options) {
     if (this.yellowFlag.value) {
-      this.mask = this.realMask;
-      this.realMask = null;
-    } else {
-      this.realMask = this.mask;
+      this.clearYellowFlag();
+      return;
+    }
+    this.realMask = this.mask;
+    if (settings?.fcyEnabled) {
+      const levels = [0, 1, 2, 3, 5, 6, 7, 9, 11, 13, 15];
+      const valid = (n: number) => Number.isInteger(n) && n >= 1 && n <= 10;
+      const normal = settings.fcyNormalSpeeds;
+      if (!Array.isArray(normal) || normal.length !== 6 || !normal.every(valid) || !valid(settings.fcySpeed)) {
+        return;
+      }
+      this.normalSpeeds = normal.map(n => levels[n]);
+      this.normalSpeeds.forEach((speed, id) => this.cu.setSpeed(id, Math.min(speed, levels[settings.fcySpeed])));
+    }
+    if (!settings?.fcyEnabled || !settings.fcyCountLaps) {
       this.mask = 0xff;
     }
     this.cu.setMask(this.mask);
-    this.yellowFlag.next(!value);
+    this.yellowFlag.next(true);
+  }
+
+  clearYellowFlag() {
+    if (!this.yellowFlag.value) return;
+    if (this.normalSpeeds) {
+      this.normalSpeeds.forEach((speed, id) => this.cu.setSpeed(id, speed));
+      this.normalSpeeds = null;
+    }
+    this.mask = this.realMask;
+    this.realMask = null;
+    this.cu.setMask(this.mask);
+    this.yellowFlag.next(false);
   }
 
   private createGrid(

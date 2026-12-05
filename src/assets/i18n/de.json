@@ -1,37 +1,20 @@
 {
-  "Welcome to Open Lap!":
-    "Willkommen bei Open Lap!",
-  "Please select a Control Unit device from the menu.":
-    "Bitte wählen Sie eine Carrera® Control Unit über das Menü.",
-  "If no devices are listed, please make sure that Bluetooth is enabled.":
-    "Falls keine Geräte aufscheinen, stellen Sie bitte sicher, dass Bluetooth aktiviert ist.",
-  "To connect a Control Unit via USB, please change the":
-    "Um eine Control Unit über USB zu verbinden, ändern Sie bitte den",
-  "A new version of Open Lap is available. Do you want to update now?":
-    "Eine neue Version von Open Lap ist verfügbar. Möchten Sie jetzt aktualisieren?",
-  "Reset all user settings to default values?":
-    "Alle Einstellungen auf Standardwerte zurücksetzen?",
-  "Setting the fuel tank capacity for drivers 5 and 6 can only be performed directly on the Control Unit.":
-    "Die Einstellung des Tankinhalts für Fahrer 5 und 6 kann nur direkt an der Control Unit vorgenommen werden.",
-  "Select a firmware (.HMF) file to update the connected Control Unit.":
-    "Wählen Sie eine Firmware-Datei (.HMF) aus, um die verbundene Control Unit zu aktualisieren.",
-  "Note that these files are the intellectual property of Carrera Toys GmbH, are protected by copyright law, and must not be distributed in any way without explicit consent.":
-    "Beachten Sie, dass diese Dateien geistiges Eigentum der Carrera Toys GmbH sind, urheberrechtlich geschützt sind und ohne ausdrückliche Zustimmung in keiner Weise weitergegeben werden dürfen.",
-  "Use at your own risk: An invalid or interrupted firmware update can seriously damage your Control Unit!":
-    "Benutzung auf eigenes Risiko: Ein ungültiges oder unterbrochenes Firmware-Update kann Ihre Control Unit ernsthaft beschädigen!",
-  "The file seems to be invalid or corrupt.":
-    "Die Datei scheint ungültig oder beschädigt zu sein.",
-  "Do not disconnect or power off the Control Unit during the update!":
-    "Die Control Unit darf während des Updates nicht getrennt oder ausgeschaltet werden!",
-  "Waiting for firmware update to start...":
-    "Warten auf den Start des Firmware-Updates...",
-  "Firmware update in progress. Please do not disconnect or power off the Control Unit!":
-    "Firmware-Update wird durchgeführt. Bitte trennen Sie nicht die Verbindung und schalten Sie die Control Unit nicht aus!",
-  "Waiting for firmware update to complete...":
-    "Warten auf den Abschluss des Firmware-Updates...",
-  "Firmware successfully updated to version {{version}}.":
-    "Firmware erfolgreich auf Version {{version}} aktualisiert.",
-
+  "Welcome to Open Lap!": "Willkommen bei Open Lap!",
+  "Please select a Control Unit device from the menu.": "Bitte wählen Sie eine Carrera® Control Unit über das Menü.",
+  "If no devices are listed, please make sure that Bluetooth is enabled.": "Falls keine Geräte aufscheinen, stellen Sie bitte sicher, dass Bluetooth aktiviert ist.",
+  "To connect a Control Unit via USB, please change the": "Um eine Control Unit über USB zu verbinden, ändern Sie bitte den",
+  "A new version of Open Lap is available. Do you want to update now?": "Eine neue Version von Open Lap ist verfügbar. Möchten Sie jetzt aktualisieren?",
+  "Reset all user settings to default values?": "Alle Einstellungen auf Standardwerte zurücksetzen?",
+  "Setting the fuel tank capacity for drivers 5 and 6 can only be performed directly on the Control Unit.": "Die Einstellung des Tankinhalts für Fahrer 5 und 6 kann nur direkt an der Control Unit vorgenommen werden.",
+  "Select a firmware (.HMF) file to update the connected Control Unit.": "Wählen Sie eine Firmware-Datei (.HMF) aus, um die verbundene Control Unit zu aktualisieren.",
+  "Note that these files are the intellectual property of Carrera Toys GmbH, are protected by copyright law, and must not be distributed in any way without explicit consent.": "Beachten Sie, dass diese Dateien geistiges Eigentum der Carrera Toys GmbH sind, urheberrechtlich geschützt sind und ohne ausdrückliche Zustimmung in keiner Weise weitergegeben werden dürfen.",
+  "Use at your own risk: An invalid or interrupted firmware update can seriously damage your Control Unit!": "Benutzung auf eigenes Risiko: Ein ungültiges oder unterbrochenes Firmware-Update kann Ihre Control Unit ernsthaft beschädigen!",
+  "The file seems to be invalid or corrupt.": "Die Datei scheint ungültig oder beschädigt zu sein.",
+  "Do not disconnect or power off the Control Unit during the update!": "Die Control Unit darf während des Updates nicht getrennt oder ausgeschaltet werden!",
+  "Waiting for firmware update to start...": "Warten auf den Start des Firmware-Updates...",
+  "Firmware update in progress. Please do not disconnect or power off the Control Unit!": "Firmware-Update wird durchgeführt. Bitte trennen Sie nicht die Verbindung und schalten Sie die Control Unit nicht aus!",
+  "Waiting for firmware update to complete...": "Warten auf den Abschluss des Firmware-Updates...",
+  "Firmware successfully updated to version {{version}}.": "Firmware erfolgreich auf Version {{version}} aktualisiert.",
   "About": "Info",
   "About Open Lap": "Über Open Lap",
   "Apply all": "Alle anwenden",
@@ -131,7 +114,6 @@
   "USB-Serial": "USB-Serial",
   "Voice": "Stimme",
   "Yellow flag": "Gelbe Flagge",
-
   "notifications": {
     "locale": "de-DE",
     "example": "Dies ist ein Beispiel für Sprachsynthese in Deutsch",
@@ -156,5 +138,11 @@
     "pitexit": "Verlässt die Box!",
     "timeout": "Zeit ist um!",
     "yellowflag": "Achtung: Gelbe Flagge!"
-  }
+  },
+  "Full Course Yellow": "Full Course Yellow",
+  "Yellow flag speed": "Geschwindigkeit bei Gelb",
+  "Count laps under yellow": "Runden bei Gelb zählen",
+  "Spacebar for yellow flag": "Leertaste für gelbe Flagge",
+  "Normal speed for car": "Normale Geschwindigkeit für Auto",
+  "Configure normal speeds to match every car before enabling FCY.": "Vor Aktivierung die normalen Geschwindigkeiten aller Autos korrekt einstellen."
 }
