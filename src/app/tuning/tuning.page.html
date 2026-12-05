@@ -17,6 +17,8 @@
   </ion-toolbar>
 </ion-header>
 <ion-content>
+  <ion-item lines="none"><ion-label class="ion-text-wrap"><small translate>Vehicle tuning is saved locally. Apply saved settings to the cars before racing.</small></ion-label></ion-item>
+  <ion-button expand="block" [disabled]="!ready || !(connected | async)" (click)="applyAll()" translate>Apply saved tuning</ion-button>
   <ion-segment [(ngModel)]="type">
     <ion-segment-button value="speed">
       <ion-label>{{'Speed' | translate}}</ion-label>
@@ -46,7 +48,7 @@
           <ng-container [ngSwitch]="type">
             <ion-range *ngSwitchCase="'speed'" min="0" max="15" snaps="true"
               aria-label=""
-              [disabled]="!(connected | async)"
+              [disabled]="!ready || !(connected | async)"
               [ngClass]="{'pristine': model.speed == null}"
               [value]="model.speed"
               (ionChange)="update('speed', $event, locked ? undefined : model.id)"
@@ -57,7 +59,7 @@
             </ion-range>
             <ion-range *ngSwitchCase="'brake'" min="0" max="15" snaps="true"
               aria-label=""
-              [disabled]="!(connected | async)"
+              [disabled]="!ready || !(connected | async)"
               [ngClass]="{'pristine': model.brake == null}"
               [value]="model.brake"
               (ionChange)="update('brake', $event, locked ? undefined : model.id)"
@@ -68,7 +70,7 @@
             </ion-range>
             <ion-range *ngSwitchCase="'fuel'" min="0" max="15" snaps="true"
               aria-label=""
-              [disabled]="!(connected | async)"
+              [disabled]="!ready || !(connected | async)"
               [ngClass]="{'pristine': model.fuel == null}"
               [value]="model.fuel"
               (ionChange)="update('fuel', $event, locked ? undefined : model.id)"
@@ -83,7 +85,7 @@
           <ng-container [ngSwitch]="type">
             <ion-range *ngSwitchCase="'speed'" min="1" max="10" snaps="true"
               aria-label=""
-              [disabled]="!(connected | async)"
+              [disabled]="!ready || !(connected | async)"
               [ngClass]="{'pristine': model.speed == null}"
               [value]="toCU.speed[model.speed]"
               (ionChange)="updateCU('speed', $event, locked ? undefined : model.id)"
@@ -94,7 +96,7 @@
             </ion-range>
             <ion-range *ngSwitchCase="'brake'" min="1" max="10" snaps="true"
               aria-label=""
-              [disabled]="!(connected | async)"
+              [disabled]="!ready || !(connected | async)"
               [ngClass]="{'pristine': model.brake == null}"
               [value]="toCU.brake[model.brake]"
               (ionChange)="updateCU('brake', $event, locked ? undefined : model.id)"
@@ -105,7 +107,7 @@
             </ion-range>
             <ion-range *ngSwitchCase="'fuel'" min="1" max="10" snaps="true"
               aria-label=""
-              [disabled]="!(connected | async) || (model.id == 4 || model.id == 5)"
+              [disabled]="!ready || !(connected | async) || (model.id == 4 || model.id == 5)"
               [ngClass]="{'pristine': model.fuel == null}"
               [value]="toCU.fuel[model.fuel]"
               (ionChange)="updateCU('fuel', $event, locked ? undefined : model.id)"
